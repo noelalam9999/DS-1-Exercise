@@ -1,0 +1,23 @@
+{
+  "name": "data-structures-exercise",
+  "version": "1.0.0",
+  "description": "Learn Stack, Queue, and HashMap data structures with hands-on JavaScript exercises",
+  "main": "exercise.js",
+  "scripts": {
+    "test": "node test.js",
+    "examples": "node examples.js",
+    "test:solution": "node test.js"
+  },
+  "keywords": [
+    "data-structures",
+    "stack",
+    "queue",
+    "hashmap",
+    "learning",
+    "tutorial",
+    "javascript"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+
+# Solution file - not tracked in git
+solution.js
+
