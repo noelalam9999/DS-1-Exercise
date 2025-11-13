@@ -25,8 +25,8 @@
 
 class Stack {
   constructor() {
-    // TODO: Initialize an empty array to store stack items
-    // Hint: Create a property called 'items' and set it to an empty array
+    // Initialize an empty array to store stack items
+    this.items = [];
   }
 
   /**
@@ -34,8 +34,8 @@ class Stack {
    * @param {*} item - The item to add
    */
   push(item) {
-    // TODO: Add the item to the end of the items array
-    // Hint: Arrays have a built-in method for adding elements to the end
+    // Add the item to the end of the items array
+    this.items.push(item);
   }
 
   /**
@@ -43,8 +43,8 @@ class Stack {
    * @returns {*} The top item, or undefined if stack is empty
    */
   pop() {
-    // TODO: Remove and return the last item from the items array
-    // Hint: Arrays have a built-in method that removes and returns the last element
+    // Remove and return the last item from the items array
+    return this.items.pop();
   }
 
   /**
@@ -52,8 +52,8 @@ class Stack {
    * @returns {*} The top item, or undefined if stack is empty
    */
   peek() {
-    // TODO: Return the last item without removing it
-    // Hint: Access the last element by index (remember arrays are zero-indexed)
+    // Return the last item without removing it
+    return this.items[this.items.length - 1];
   }
 
   /**
@@ -61,8 +61,8 @@ class Stack {
    * @returns {boolean} True if stack is empty, false otherwise
    */
   isEmpty() {
-    // TODO: Return true if the items array has length 0
-    // Hint: Check if the array's length property equals zero
+    // Return true if the items array has length 0
+    return this.items.length === 0;
   }
 
   /**
@@ -70,16 +70,20 @@ class Stack {
    * @returns {number} The number of items
    */
   size() {
-    // TODO: Return the length of the items array
+    // Return the length of the items array
+    return this.items.length;
   }
 
   /**
    * clear: Remove all items from the stack
    */
   clear() {
-    // TODO: Reset the items array to an empty array
+    // Reset the items array to an empty array
+    this.items = [];
   }
 }
+
+
 
 // ============================================================================
 // PART 2: QUEUE (First In, First Out)
@@ -101,8 +105,8 @@ class Stack {
 
 class Queue {
   constructor() {
-    // TODO: Initialize an empty array to store queue items
-  }
+    this.items = [];
+}
 
   /**
    * Enqueue: Add an item to the back of the queue
@@ -111,6 +115,7 @@ class Queue {
   enqueue(item) {
     // TODO: Add the item to the end of the items array
     // Hint: This operation is the same as Stack's push
+    this.items.push(item);
   }
 
   /**
@@ -120,6 +125,7 @@ class Queue {
   dequeue() {
     // TODO: Remove and return the FIRST item from the items array
     // Hint: Arrays have a method that removes from the beginning (opposite of pop)
+    return this.items.shift();
   }
 
   /**
@@ -129,6 +135,7 @@ class Queue {
   peek() {
     // TODO: Return the first item without removing it
     // Hint: Access the first element by its index position
+    return this.items[0];
   }
 
   /**
@@ -137,6 +144,7 @@ class Queue {
    */
   isEmpty() {
     // TODO: Return true if the items array has length 0
+    return this.items.length === 0;
   }
 
   /**
@@ -145,6 +153,7 @@ class Queue {
    */
   size() {
     // TODO: Return the length of the items array
+    return this.items.length;
   }
 
   /**
@@ -152,6 +161,7 @@ class Queue {
    */
   clear() {
     // TODO: Reset the items array to an empty array
+    this.items = [];
   }
 }
 
@@ -183,6 +193,8 @@ class HashMap {
     // Hint: Create an array of the given size, then fill each position with an empty array
     // TODO: Initialize a count variable to track number of key-value pairs
     // Hint: Set a count property to zero to track the total number of entries
+    this.buckets = Array(size).fill(null).map(() => []);
+    this.count = 0;
   }
 
   /**
@@ -213,6 +225,16 @@ class HashMap {
     // 4. If found, update its value
     // 5. If not found, add a new [key, value] pair to the bucket and increment count
     // Hint: Each bucket is an array of [key, value] pairs. Check bucket[i][0] for the key
+    const index = this.hash(key);
+    const bucket = this.buckets[index];
+    for (let i = 0; i < bucket.length; i++) {
+      if (bucket[i][0] === key) {
+        bucket[i][1] = value;
+        return;
+      }
+    }
+    bucket.push([key, value]);
+    this.count++;
   }
 
   /**
@@ -227,6 +249,14 @@ class HashMap {
     // 3. Loop through the bucket to find a pair with matching key
     // 4. If found, return the value (pair[1])
     // 5. If not found, return undefined
+    const index = this.hash(key);
+    const bucket = this.buckets[index];
+    for (let i = 0; i < bucket.length; i++) {
+      if (bucket[i][0] === key) {
+        return bucket[i][1];
+      }
+    }
+    return undefined;
   }
 
   /**
@@ -238,6 +268,7 @@ class HashMap {
     // TODO:
     // Check if a key exists in the HashMap
     // Hint: You can reuse the get() method to check if it returns a value
+    return this.get(key) !== undefined;
   }
 
   /**
@@ -253,6 +284,16 @@ class HashMap {
     // 4. If found, remove it from the bucket and decrement count
     // 5. Return true if deleted, false if not found
     // Hint: Arrays have a method to remove elements at a specific index
+    const index = this.hash(key);
+    const bucket = this.buckets[index];
+    for (let i = 0; i < bucket.length; i++) {
+      if (bucket[i][0] === key) {
+        bucket.splice(i, 1);
+        this.count--;
+        return true;
+      }
+    }
+    return false;
   }
 
   /**
@@ -261,6 +302,7 @@ class HashMap {
    */
   size() {
     // TODO: Return the count variable
+    return this.count;
   }
 
   /**
@@ -270,6 +312,8 @@ class HashMap {
     // TODO:
     // 1. Reset all buckets to empty arrays
     // 2. Reset count to 0
+    this.buckets = Array(this.buckets.length).fill(null).map(() => []);
+    this.count = 0;
   }
 
   /**
@@ -282,6 +326,14 @@ class HashMap {
     // 2. Loop through all buckets
     // 3. For each bucket, loop through its pairs and add each key to the array
     // 4. Return the array of keys
+    const keys = [];
+    for (let i = 0; i < this.buckets.length; i++) {
+      const bucket = this.buckets[i];
+      for (let j = 0; j < bucket.length; j++) {
+        keys.push(bucket[j][0]);
+      }
+    }
+    return keys;
   }
 
   /**
@@ -291,6 +343,14 @@ class HashMap {
   values() {
     // TODO:
     // Similar to keys(), but collect values (pair[1]) instead
+    const values = [];
+    for (let i = 0; i < this.buckets.length; i++) {
+      const bucket = this.buckets[i];
+      for (let j = 0; j < bucket.length; j++) {
+        values.push(bucket[j][1]);
+      }
+    }
+    return values;
   }
 }
 
